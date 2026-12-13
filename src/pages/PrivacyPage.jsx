@@ -155,7 +155,7 @@ export default function PrivacyPage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-3xl border border-deep-600/40 bg-white/70 backdrop-blur p-8">
+        <div className="mt-14 rounded-3xl border border-deep-600/40 bg-white/5 backdrop-blur p-8">
           <h2 className="font-display text-2xl font-semibold text-cream">{t.questionsTitle}</h2>
           <p className="mt-2 text-stone-300/90">{t.questionsText}</p>
           <div className="mt-6 flex flex-wrap gap-4">

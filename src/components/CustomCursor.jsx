@@ -48,7 +48,7 @@ export default function CustomCursor() {
           opacity: visible ? (hovering ? 0.95 : 0.7) : 0,
         }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-        className="w-4 h-4 rounded-full border-2 border-[#6D0C0E] bg-[#6D0C0E]/15"
+        className="w-4 h-4 rounded-full border-2 border-[#C4AC7E] bg-[#C4AC7E]/15"
       />
       {hovering && (
         <motion.div
@@ -56,7 +56,7 @@ export default function CustomCursor() {
           animate={{ scale: 1, opacity: 0.4 }}
           exit={{ scale: 0.5, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          className="absolute inset-0 rounded-full border border-[#6D0C0E]/30"
+          className="absolute inset-0 rounded-full border border-[#C4AC7E]/30"
           style={{ width: 40, height: 40, x: -18, y: -18 }}
         />
       )}

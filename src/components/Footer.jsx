@@ -29,7 +29,7 @@ export default function Footer() {
             >
               BOOM
             </motion.a>
-            <p className="text-stone-500 text-sm">
+            <p className="text-stone-400 text-sm">
               {lang === 'ru' ? 'Кафе в Боомском ущелье' : 'Cafe in Boom Gorge'}
             </p>
           </div>

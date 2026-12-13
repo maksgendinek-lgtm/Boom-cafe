@@ -14,6 +14,7 @@ import CustomCursor from './components/CustomCursor'
 import ScrollProgress from './components/ScrollProgress'
 import SectionWave from './components/SectionWave'
 import PremiumBackground from './components/PremiumBackground'
+import Snowfall from './components/Snowfall'
 import PrivacyPage from './pages/PrivacyPage'
 import { useLenis } from './utils/motion'
 
@@ -38,24 +39,25 @@ function AppContent() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-[#6D0C0E] focus:bg-[#FAF8F5] focus:px-4 focus:py-2 focus:text-xs focus:text-[#2B2B2B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-[#8C2B36] focus:bg-[#F4F6F5] focus:px-4 focus:py-2 focus:text-xs focus:text-[#22302A]"
       >
         {lang === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}
       </a>
 
       {/* Premium multi-layer animated background */}
       <PremiumBackground />
+      <Snowfall />
 
       <CustomCursor />
       <ScrollProgress />
       <Header />
       <main id="main">
         <Hero />
-        <SectionWave fill="#1a0a0a" />
+        <SectionWave fill="#141E1A" />
         <About />
         <Features />
         <MenuSection />
-        <SectionWave fill="#1a0a0a" flip />
+        <SectionWave fill="#141E1A" flip />
         <DishGallery />
         <Contacts />
       </main>

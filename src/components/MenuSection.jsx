@@ -162,7 +162,7 @@ export default function MenuSection() {
               placeholder={lang === 'ru' ? 'Поиск по меню...' : 'Search menu...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-14 pr-6 py-4 bg-deep-700/60 border border-deep-500/20 rounded-full text-stone-300 placeholder:text-stone-500 focus:outline-none focus:border-terracotta/30 focus:bg-deep-700/90 focus:shadow-xl focus:shadow-terracotta/5 transition-all duration-300"
+              className="w-full pl-14 pr-6 py-4 bg-deep-700/60 border border-deep-500/20 rounded-full text-stone-300 placeholder:text-stone-400 focus:outline-none focus:border-terracotta/30 focus:bg-deep-700/90 focus:shadow-xl focus:shadow-terracotta/5 transition-all duration-300"
             />
           </motion.div>
         </motion.div>
@@ -196,7 +196,7 @@ export default function MenuSection() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center text-stone-500 mb-12"
+            className="text-center text-stone-400 mb-12"
           >
             {filteredItems.length > 0
               ? lang === 'ru'
@@ -241,7 +241,7 @@ export default function MenuSection() {
                           {getLocalizedText(item.name, lang)}
                         </h3>
                         {item.desc && (
-                          <p className="text-stone-500 text-xs leading-relaxed mb-2 line-clamp-2">
+                          <p className="text-stone-400 text-xs leading-relaxed mb-2 line-clamp-2">
                             {getLocalizedText(item.desc, lang)}
                           </p>
                         )}

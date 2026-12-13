@@ -2,30 +2,30 @@
 
 /* ─── Premium Palette ─── */
 @theme {
-  --color-deep-900: #FAF8F5;
-  --color-deep-800: #F5F0EA;
-  --color-deep-700: #FFFFFF;
-  --color-deep-600: #E0D8CF;
-  --color-deep-500: #C4B8A8;
+  --color-deep-900: #1E2B25;
+  --color-deep-800: #24352C;
+  --color-deep-700: #2A3B32;
+  --color-deep-600: #3D5546;
+  --color-deep-500: #8AA08F;
 
-  --color-stone-400: #6B6B6B;
-  --color-stone-300: #2B2B2B;
-  --color-stone-100: #1a1a1a;
+  --color-stone-400: #A9BCA9;
+  --color-stone-300: #E9EFE8;
+  --color-stone-100: #F4F6F5;
 
-  --color-terracotta: #6D0C0E;
-  --color-terracotta-dark: #4A0708;
-  --color-terracotta-light: #8B1214;
+  --color-terracotta: #C65D68;
+  --color-terracotta-dark: #8C2B36;
+  --color-terracotta-light: #E0959E;
 
-  --color-teal: #4A7C6F;
-  --color-teal-light: #5E9B8A;
-  --color-teal-dark: #3D6659;
+  --color-teal: #7FA08A;
+  --color-teal-light: #9AB79F;
+  --color-teal-dark: #5C7A66;
 
-  --color-gold: #D4A03C;
-  --color-gold-light: #E8C06A;
-  --color-gold-dark: #B8832E;
+  --color-gold: #A98A5B;
+  --color-gold-light: #C4AC7E;
+  --color-gold-dark: #8C6F3A;
 
-  --color-cream: #2B2B2B;
-  --color-cream-dark: #1a1a1a;
+  --color-cream: #F3EEE5;
+  --color-cream-dark: #E9EFE8;
 
   --font-display: 'Fraunces', 'Georgia', serif;
   --font-sans: 'Outfit', 'system-ui', sans-serif;
@@ -43,7 +43,7 @@ body {
     /* noise/grain overlay (fine texture) */
     url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.18'/%3E%3C/svg%3E"),
     /* animated warm gradient */
-    linear-gradient(135deg, #FAF8F5 0%, #F5F0EA 50%, #FAF8F5 100%);
+    linear-gradient(135deg, #1E2B25 0%, #24352C 50%, #1E2B25 100%);
   background-repeat: repeat, no-repeat;
   background-size: 256px 256px, 400% 400%;
   background-position: 0 0, 0% 50%;
@@ -58,14 +58,14 @@ body {
 
 /* ─── Gradient Text ─── */
 .gradient-text {
-  background: linear-gradient(135deg, #6D0C0E 0%, #8B1214 50%, #A8452F 100%);
+  background: linear-gradient(135deg, #D98A92 0%, #C65D68 50%, #C4AC7E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-text-warm {
-  background: linear-gradient(135deg, #D4A03C 0%, #6D0C0E 100%);
+  background: linear-gradient(135deg, #C4AC7E 0%, #C65D68 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -148,30 +148,30 @@ body {
 }
 
 .premium-btn-terracotta {
-  background: linear-gradient(to bottom, #8B1214 0%, #6D0C0E 50%, #4A0708 100%);
+  background: linear-gradient(to bottom, #A83A46 0%, #8C2B36 50%, #5E1B24 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(109, 12, 14, 0.3);
+  box-shadow: 0 8px 20px rgba(140, 43, 54, 0.3);
 }
 
 .premium-btn-terracotta:hover {
-  box-shadow: 0 12px 28px rgba(109, 12, 14, 0.45);
+  box-shadow: 0 12px 28px rgba(140, 43, 54, 0.45);
   transform: scale(1.03);
 }
 
 .premium-btn-ghost {
-  border: 2px solid rgba(109, 12, 14, 0.3);
+  border: 2px solid rgba(140, 43, 54, 0.3);
   color: var(--color-terracotta);
   background: transparent;
 }
 
 .premium-btn-ghost:hover {
-  border-color: rgba(109, 12, 14, 0.5);
-  box-shadow: 0 4px 20px rgba(109, 12, 14, 0.1);
+  border-color: rgba(140, 43, 54, 0.5);
+  box-shadow: 0 4px 20px rgba(140, 43, 54, 0.1);
 }
 
 /* ─── Selection ─── */
 ::selection {
-  background: #6D0C0E;
+  background: #8C2B36;
   color: #fff;
 }
 
@@ -181,16 +181,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #1E2B25;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #E0D8CF;
+  background: #3D5546;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C4B8A8;
+  background: #55684F;
 }
 
 /* ─── Anchor offset under the fixed header (h-20 / md:h-24) ─── */
@@ -206,7 +206,7 @@ section[id] {
 
 /* ─── Visible keyboard focus ─── */
 :focus-visible {
-  outline: 2px solid #6D0C0E;
+  outline: 2px solid #C4AC7E;
   outline-offset: 3px;
 }
 
@@ -220,4 +220,23 @@ section[id] {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ─── Winter snowfall (hero) ─── */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-18px, 105vh, 0);
+  }
+}
+
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }

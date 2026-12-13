@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
  * ─────────────────────────────────────────────
  * Multi-layer animated gradient background with:
  *   1. Slow "breathing" gradient (canyon dark + warm white)
- *   2. Burgundy #6D0C0E ambient glows
+ *   2. Burgundy #8C2B36 ambient glows
  *   3. Fine noise / grain overlay for depth
  *
  * Used as a fixed base behind all content.
@@ -22,7 +22,7 @@ export default function PremiumBackground() {
         className="fixed inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(135deg, #FAF8F5 0%, #F5F0EA 50%, #FAF8F5 100%)',
+            'linear-gradient(135deg, #1E2B25 0%, #24352C 50%, #1E2B25 100%)',
           backgroundSize: '400% 400%',
         }}
         animate={{
@@ -46,7 +46,7 @@ export default function PremiumBackground() {
           top: '25%',
           left: '50%',
           x: '-50%',
-          background: 'radial-gradient(circle, rgba(109,12,14,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(140,43,54,0.06) 0%, transparent 70%)',
         }}
         animate={{
           opacity: [0.06, 0.09, 0.06],
@@ -67,7 +67,7 @@ export default function PremiumBackground() {
           height: '600px',
           bottom: '20%',
           right: '5%',
-          background: 'radial-gradient(circle, rgba(109,12,14,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(140,43,54,0.04) 0%, transparent 70%)',
         }}
         animate={{
           opacity: [0.04, 0.07, 0.04],

@@ -115,7 +115,7 @@ export default function DishGallery() {
   const active = isOpen ? galleryItems[activeIndex] : null
 
   return (
-    <section id="gallery" className="bg-[#1a0a0a] py-20 px-4">
+    <section id="gallery" className="bg-[#141E1A] py-20 px-4">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
@@ -126,7 +126,7 @@ export default function DishGallery() {
           <h2 className="text-4xl md:text-5xl font-bold text-center text-[#FAF8F5] mb-4">
             {lang === 'ru' ? 'Наши блюда' : 'Our dishes'}
           </h2>
-          <div className="w-24 h-1 bg-[#6D0C0E] mx-auto mb-12 rounded-full" />
+          <div className="w-24 h-1 bg-[#C4AC7E] mx-auto mb-12 rounded-full" />
         </motion.div>
 
         <motion.div
@@ -147,7 +147,7 @@ export default function DishGallery() {
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="group block w-full overflow-hidden rounded-xl aspect-square focus:outline-none focus:ring-2 focus:ring-[#6D0C0E]"
+                  className="group block w-full overflow-hidden rounded-xl aspect-square focus:outline-none focus:ring-2 focus:ring-[#C4AC7E]"
                 >
                   <img
                     src={item.w900 || item.full}
@@ -194,7 +194,7 @@ export default function DishGallery() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-[#6D0C0E] text-[#FAF8F5] text-2xl leading-none"
+              className="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-[#8C2B36] text-[#FAF8F5] text-2xl leading-none"
             >
               ×
             </motion.button>
@@ -206,7 +206,7 @@ export default function DishGallery() {
                 go(-1)
               }}
               aria-label={lang === 'ru' ? 'Предыдущее фото' : 'Previous photo'}
-              className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#6D0C0E]/90 text-[#FAF8F5] transition-colors hover:bg-[#8B1214]"
+              className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#8C2B36]/90 text-[#FAF8F5] transition-colors hover:bg-[#A83A46]"
             >
               <ChevronLeft size={24} />
             </button>
@@ -218,7 +218,7 @@ export default function DishGallery() {
                 go(1)
               }}
               aria-label={lang === 'ru' ? 'Следующее фото' : 'Next photo'}
-              className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#6D0C0E]/90 text-[#FAF8F5] transition-colors hover:bg-[#8B1214]"
+              className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#8C2B36]/90 text-[#FAF8F5] transition-colors hover:bg-[#A83A46]"
             >
               <ChevronRight size={24} />
             </button>

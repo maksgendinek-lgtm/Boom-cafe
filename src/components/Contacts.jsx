@@ -159,7 +159,7 @@ export default function Contacts() {
                   <p className="text-stone-300 text-base mb-1">
                     {lang === 'ru' ? contacts.address : contacts.addressEn}
                   </p>
-                  <p className="text-stone-500 text-sm mb-4">
+                  <p className="text-stone-400 text-sm mb-4">
                     {lang === 'ru'
                     ? 'Боомское ущелье, трасса Бишкек — Иссык-Куль'
                       : 'Boom Gorge, Bishkek — Issyk-Kul highway'}
@@ -216,7 +216,7 @@ export default function Contacts() {
                   <p className="text-stone-300 text-base font-medium">
                     {lang === 'ru' ? contacts.workingHours : contacts.workingHoursEn}
                   </p>
-                  <p className="text-stone-500 text-sm mt-2">
+                  <p className="text-stone-400 text-sm mt-2">
                     {lang === 'ru'
                       ? 'Всегда готовы вас принять'
                       : 'Always ready to welcome you'}

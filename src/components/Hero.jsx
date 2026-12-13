@@ -73,7 +73,7 @@ export default function Hero() {
           srcSet={`${hero800} 800w, ${hero1280} 1280w, ${hero1920} 1920w`}
           sizes="100vw"
           alt={lang === 'ru' ? 'Боомское ущелье' : 'Boom Gorge'}
-          className="w-full h-full object-cover scale-110"
+          className="w-full h-full object-cover scale-110 saturate-[0.75] hue-rotate-[-6deg]"
           loading="eager"
           fetchPriority="high"
           decoding="async"
@@ -118,11 +118,11 @@ export default function Hero() {
               x2="1"
               y2="0"
             >
-              <stop offset="0%" stopColor="#4A7C6F" stopOpacity="0" />
-              <stop offset="30%" stopColor="#4A7C6F" stopOpacity="0.5" />
-              <stop offset="50%" stopColor="#5E9B8A" stopOpacity="0.7" />
-              <stop offset="70%" stopColor="#4A7C6F" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#4A7C6F" stopOpacity="0" />
+              <stop offset="0%" stopColor="#31503F" stopOpacity="0" />
+              <stop offset="30%" stopColor="#31503F" stopOpacity="0.5" />
+              <stop offset="50%" stopColor="#4A6B57" stopOpacity="0.7" />
+              <stop offset="70%" stopColor="#31503F" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#31503F" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path
@@ -182,7 +182,7 @@ export default function Hero() {
 
           <motion.p
             variants={heroItem}
-            className="text-base text-stone-500 max-w-xl mx-auto mb-12 leading-relaxed"
+            className="text-base text-stone-400 max-w-xl mx-auto mb-12 leading-relaxed"
           >
             {lang === 'ru'
               ? 'Вкусная еда, горячий кофе и отдых в самом сердце гор.'
