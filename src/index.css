@@ -134,7 +134,7 @@ body {
   font-weight: 500;
   border-radius: 9999px;
   cursor: pointer;
-  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
   overflow: hidden;
   will-change: transform;
 }
@@ -150,11 +150,13 @@ body {
 .premium-btn-terracotta {
   background: linear-gradient(to bottom, #A83A46 0%, #8C2B36 50%, #5E1B24 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(140, 43, 54, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .premium-btn-terracotta:hover {
-  box-shadow: 0 12px 28px rgba(140, 43, 54, 0.45);
+  border-color: rgba(196, 172, 126, 0.7);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
   transform: scale(1.03);
 }
 

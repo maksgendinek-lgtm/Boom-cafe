@@ -94,7 +94,7 @@ export default function Header() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="premium-btn premium-btn-terracotta text-sm text-white border-0"
+              className="premium-btn premium-btn-terracotta text-sm text-white"
             >
               {lang === 'ru' ? 'Связаться' : 'Contact'}
             </motion.a>

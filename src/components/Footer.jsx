@@ -74,7 +74,7 @@ export default function Footer() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium rounded-full transition-colors duration-300 shadow-lg shadow-terracotta/15"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium rounded-full transition-colors duration-300 shadow-lg shadow-black/30 ring-1 ring-white/15"
             >
               <MessageCircle size={16} />
               WhatsApp

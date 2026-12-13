@@ -30,7 +30,7 @@ export default function FloatingWhatsAppButton() {
         duration: 0.3,
         ease: 'easeOut',
       }}
-      className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-terracotta hover:bg-terracotta-dark text-white rounded-full flex items-center justify-center shadow-lg shadow-terracotta/30 transition-colors duration-300"
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-terracotta hover:bg-terracotta-dark text-white rounded-full flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/20 transition-colors duration-300"
       aria-label={lang === 'ru' ? 'Написать в WhatsApp' : 'Message us on WhatsApp'}
     >
       <WhatsAppIcon size={24} />
