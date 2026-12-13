@@ -2,10 +2,28 @@ import { motion } from 'framer-motion'
 import { UtensilsCrossed, Mountain, Coffee, Wifi, Moon, Store } from 'lucide-react'
 import { fadeInUp, staggerContainer, useCountUp } from '../utils/motion'
 import { useLanguage } from '../context/LanguageContext'
+import { menuData } from '../data/menuData'
+
+const DRINK_CATEGORIES = new Set([
+  'Кофе / Coffee',
+  'Горячие напитки / Hot Drinks',
+  'Фреши / Fresh Juices (0.2Л)',
+  'Лимонады / Lemonades (0.4Л / 1Л)',
+  'Молочные коктейли / Milkshakes (0.4Л)',
+  'Смузи / Smoothies (0.4Л)',
+  'Авторские чаи / Signature Teas',
+  'Напитки / Soft Drinks',
+])
+
+const TOTAL_ITEMS = menuData.reduce((sum, cat) => sum + cat.items.length, 0)
+const DRINK_COUNT = menuData
+  .filter((cat) => DRINK_CATEGORIES.has(cat.category))
+  .reduce((sum, cat) => sum + cat.items.length, 0)
+const DISH_COUNT = TOTAL_ITEMS - DRINK_COUNT
 
 const stats = [
-  { label: 'Блюд в меню', labelEn: 'Dishes on menu', end: 50, suffix: '+' },
-  { label: 'Видов напитков', labelEn: 'Drink varieties', end: 40, suffix: '+' },
+  { label: 'Блюд в меню', labelEn: 'Dishes on menu', end: DISH_COUNT, suffix: '' },
+  { label: 'Видов напитков', labelEn: 'Drink varieties', end: DRINK_COUNT, suffix: '' },
   { label: 'Км от Бишкека', labelEn: 'Km from Bishkek', end: 98, suffix: '' },
 ]
 
@@ -116,12 +134,11 @@ export default function About() {
               ? 'это уютное кафе с разнообразной кухней:'
               : 'is a cozy cafe with diverse cuisine:'}
             <span className="text-stone-300">
-              {' '}
-              {lang === 'ru' ? 'более 50 блюд' : 'more than 50 dishes'}
+              {lang === 'ru' ? `${DISH_COUNT} блюд` : `${DISH_COUNT} dishes`}
             </span>{' '}
-            и{' '}
+            {lang === 'ru' ? 'и ' : 'and '}
             <span className="text-stone-300">
-              {lang === 'ru' ? 'более 40 видов напитков' : 'more than 40 types of drinks'}
+              {lang === 'ru' ? `${DRINK_COUNT} видов напитков` : `${DRINK_COUNT} types of drinks`}
             </span>
             .
             {lang === 'ru'

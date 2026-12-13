@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { LanguageProvider } from './context/LanguageContext'
+import { MotionConfig } from 'framer-motion'
+import { LanguageProvider, useLanguage } from './context/LanguageContext'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -18,6 +19,7 @@ import { useLenis } from './utils/motion'
 
 function AppContent() {
   useLenis()
+  const { lang } = useLanguage()
 
   /* Простой hash-роутинг: страница политики открывается по #/privacy */
   const [route, setRoute] = useState(window.location.hash)
@@ -34,13 +36,20 @@ function AppContent() {
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-[#6D0C0E] focus:bg-[#FAF8F5] focus:px-4 focus:py-2 focus:text-xs focus:text-[#2B2B2B]"
+      >
+        {lang === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}
+      </a>
+
       {/* Premium multi-layer animated background */}
       <PremiumBackground />
 
       <CustomCursor />
       <ScrollProgress />
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <SectionWave fill="#1a0a0a" />
         <About />
@@ -58,8 +67,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </MotionConfig>
   )
 }

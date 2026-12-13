@@ -1,54 +1,118 @@
-import { useState, useEffect, useCallback } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Tilt from './Tilt'
-import { fadeInUp, staggerContainerFast, viewportOnce } from '../utils/motion'
+import {
+  fadeInUp,
+  staggerContainerFast,
+  viewportOnce,
+  lockScroll,
+  unlockScroll,
+} from '../utils/motion'
+import { useLanguage } from '../context/LanguageContext'
 
-// Динамический импорт (eager: false) — URL изображений загружаются асинхронно,
-// не блокируя стартовую загрузку модуля и не резолвя все пути сразу.
-const imageModules = import.meta.glob('../assets/gallery/*.webp', { eager: false, import: 'default' })
-const imageKeys = Object.keys(imageModules).sort()
+/* Полноразмерные фото и превью импортируются eagerly:
+ * URL попадают в бандл сразу — отдельных JS-чанков на каждое фото
+ * и ожидания Promise.all по 49 запросам больше нет, а <img loading="lazy">
+ * по-прежнему грузит картинки только по мере приближения к галерее. */
+const fullModules = import.meta.glob('../assets/gallery/*.webp', {
+  eager: true,
+  import: 'default',
+})
+const thumbModules = import.meta.glob('../assets/gallery/thumbs/*.webp', {
+  eager: true,
+  import: 'default',
+})
 
-/** Скелетон-заглушка на время загрузки картинки */
-function Skeleton() {
-  return (
-    <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#2a1a1a] to-[#1a0a0a] rounded-xl" />
-  )
+const fileName = (p) => p.split('/').pop()
+
+const fullByKey = {}
+for (const [p, url] of Object.entries(fullModules)) {
+  fullByKey[fileName(p).replace(/\.webp$/, '')] = url
 }
+
+const thumbsByKey = {}
+for (const [p, url] of Object.entries(thumbModules)) {
+  const match = fileName(p).match(/^(.+)-(\d+)\.webp$/)
+  if (!match) continue
+  const [, key, width] = match
+  thumbsByKey[key] = thumbsByKey[key] || {}
+  thumbsByKey[key][width] = url
+}
+
+const galleryItems = Object.keys(fullByKey)
+  .sort()
+  .map((key) => ({
+    key,
+    full: fullByKey[key],
+    w500: thumbsByKey[key]?.['500'],
+    w900: thumbsByKey[key]?.['900'],
+  }))
 
 export default function DishGallery() {
   const [activeIndex, setActiveIndex] = useState(null)
-  const [urls, setUrls] = useState({})
+  const closeRef = useRef(null)
+  const dialogRef = useRef(null)
+  const triggerRef = useRef(null)
+  const { lang } = useLanguage()
+
+  const isOpen = activeIndex !== null
 
   const close = useCallback(() => setActiveIndex(null), [])
 
-  // Асинхронно подгружаем URL изображений — не блокируем рендер
-  useEffect(() => {
-    let cancelled = false
-    const loadAll = async () => {
-      const entries = await Promise.all(
-        imageKeys.map((key) => imageModules[key]())
-      )
-      if (!cancelled) {
-        const map = {}
-        entries.forEach((url, i) => { map[i] = url })
-        setUrls(map)
-      }
-    }
-    loadAll()
-    return () => { cancelled = true }
+  const open = useCallback((index, event) => {
+    triggerRef.current = event?.currentTarget ?? null
+    setActiveIndex(index)
   }, [])
 
-  // Закрытие по Escape и блокировка скролла при открытом лайтбоксе
+  const go = useCallback((delta) => {
+    setActiveIndex((index) =>
+      index === null ? null : (index + delta + galleryItems.length) % galleryItems.length
+    )
+  }, [])
+
+  // Блокировка скролла (через Lenis) + клавиатура, пока открыт лайтбокс
   useEffect(() => {
-    if (activeIndex === null) return
-    const onKey = (e) => e.key === 'Escape' && close()
-    document.body.style.overflow = 'hidden'
+    if (!isOpen) return
+
+    const trigger = triggerRef.current
+    lockScroll()
+    closeRef.current?.focus()
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        close()
+      } else if (e.key === 'ArrowRight') {
+        go(1)
+      } else if (e.key === 'ArrowLeft') {
+        go(-1)
+      } else if (e.key === 'Tab') {
+        const focusables = dialogRef.current?.querySelectorAll(
+          'button, [href], [tabindex]:not([tabindex="-1"])'
+        )
+        if (!focusables?.length) return
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+
     window.addEventListener('keydown', onKey)
     return () => {
-      document.body.style.overflow = ''
+      unlockScroll()
       window.removeEventListener('keydown', onKey)
+      trigger?.focus?.()
     }
-  }, [activeIndex, close])
+  }, [isOpen, close, go])
+
+  const active = isOpen ? galleryItems[activeIndex] : null
 
   return (
     <section id="gallery" className="bg-[#1a0a0a] py-20 px-4">
@@ -60,7 +124,7 @@ export default function DishGallery() {
           variants={fadeInUp}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-center text-[#FAF8F5] mb-4">
-            Наши блюда
+            {lang === 'ru' ? 'Наши блюда' : 'Our dishes'}
           </h2>
           <div className="w-24 h-1 bg-[#6D0C0E] mx-auto mb-12 rounded-full" />
         </motion.div>
@@ -72,77 +136,110 @@ export default function DishGallery() {
           variants={staggerContainerFast}
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
         >
-          {imageKeys.map((key, i) => {
-            const src = urls[i]
-            // Первые 3 изображения (hero-карточки) загружаем eagerly, остальные — lazy
-            const isHero = i < 3
-
-            return (
-              <motion.div key={key} variants={fadeInUp}>
-                <Tilt max={6}>
-                  <motion.button
-                    type="button"
-                    data-cursor
-                    onClick={() => setActiveIndex(i)}
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.3, ease: 'easeOut' }}
-                    className="group block w-full overflow-hidden rounded-xl aspect-square focus:outline-none focus:ring-2 focus:ring-[#6D0C0E]"
-                  >
-                    <div className="relative w-full h-full">
-                      {/* Skeleton-заглушка пока URL не загружен */}
-                      {!src && <Skeleton />}
-
-                      {src && (
-                        <img
-                          src={src}
-                          alt={`Блюдо ${i + 1}`}
-                          loading={isHero ? 'eager' : 'lazy'}
-                          decoding="async"
-                          width={400}
-                          height={400}
-                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                        />
-                      )}
-                    </div>
-                  </motion.button>
-                </Tilt>
-              </motion.div>
-            )
-          })}
+          {galleryItems.map((item, i) => (
+            <motion.div key={item.key} variants={fadeInUp}>
+              <Tilt max={6}>
+                <motion.button
+                  type="button"
+                  data-cursor
+                  onClick={(e) => open(i, e)}
+                  aria-label={`${lang === 'ru' ? 'Открыть фото' : 'Open photo'} ${i + 1}`}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className="group block w-full overflow-hidden rounded-xl aspect-square focus:outline-none focus:ring-2 focus:ring-[#6D0C0E]"
+                >
+                  <img
+                    src={item.w900 || item.full}
+                    srcSet={[
+                      item.w500 && `${item.w500} 500w`,
+                      item.w900 && `${item.w900} 900w`,
+                      `${item.full} 1100w`,
+                    ]
+                      .filter(Boolean)
+                      .join(', ')}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </motion.button>
+              </Tilt>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
 
       {/* Лайтбокс */}
-      {activeIndex !== null && urls[activeIndex] && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={close}
-          role="dialog"
-          aria-modal="true"
-        >
-          <motion.button
-            type="button"
+      <AnimatePresence>
+        {isOpen && active && (
+          <motion.div
+            ref={dialogRef}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-4"
             onClick={close}
-            aria-label="Закрыть"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-[#6D0C0E] text-[#FAF8F5] text-2xl leading-none"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lang === 'ru' ? 'Просмотр фото' : 'Photo viewer'}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
           >
-            ×
-          </motion.button>
-          <motion.img
-            src={urls[activeIndex]}
-            alt={`Блюдо ${activeIndex + 1}`}
-            onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="max-w-full max-h-[90vh] rounded-xl object-contain shadow-2xl"
-          />
-        </div>
-      )}
+            <motion.button
+              ref={closeRef}
+              type="button"
+              onClick={close}
+              aria-label={lang === 'ru' ? 'Закрыть' : 'Close'}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-[#6D0C0E] text-[#FAF8F5] text-2xl leading-none"
+            >
+              ×
+            </motion.button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                go(-1)
+              }}
+              aria-label={lang === 'ru' ? 'Предыдущее фото' : 'Previous photo'}
+              className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#6D0C0E]/90 text-[#FAF8F5] transition-colors hover:bg-[#8B1214]"
+            >
+              <ChevronLeft size={24} />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                go(1)
+              }}
+              aria-label={lang === 'ru' ? 'Следующее фото' : 'Next photo'}
+              className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#6D0C0E]/90 text-[#FAF8F5] transition-colors hover:bg-[#8B1214]"
+            >
+              <ChevronRight size={24} />
+            </button>
+
+            <motion.img
+              key={active.key}
+              src={active.full}
+              alt={`${lang === 'ru' ? 'Блюдо' : 'Dish'} ${activeIndex + 1}`}
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="max-w-full max-h-[90vh] rounded-xl object-contain shadow-2xl"
+            />
+
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-sm tracking-[0.16em] text-[#FAF8F5]/70">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(galleryItems.length).padStart(2, '0')}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

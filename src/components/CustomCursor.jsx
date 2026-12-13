@@ -1,24 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export default function CustomCursor() {
   const [hovering, setHovering] = useState(false)
   const [visible, setVisible] = useState(false)
+  const hoveringRef = useRef(false)
   const x = useMotionValue(-100)
   const y = useMotionValue(-100)
   const springX = useSpring(x, { stiffness: 500, damping: 35 })
   const springY = useSpring(y, { stiffness: 500, damping: 35 })
 
   useEffect(() => {
-    // Только для устройств с точным указателем (мышь)
+    // Только для устройств с точным указателем (мышь) без reduced-motion
     if (!window.matchMedia('(pointer: fine)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const onMove = (e) => {
       x.set(e.clientX)
       y.set(e.clientY)
       setVisible(true)
-      const target = e.target.closest('a, button, [role="button"], input, .glass-card, [data-cursor]')
-      setHovering(Boolean(target))
+      const target = e.target.closest('a, button, [role="button"], input, [data-cursor]')
+      const nextHovering = Boolean(target)
+      if (nextHovering !== hoveringRef.current) {
+        hoveringRef.current = nextHovering
+        setHovering(nextHovering)
+      }
     }
     const onLeave = () => setVisible(false)
 

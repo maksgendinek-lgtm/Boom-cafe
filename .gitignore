@@ -28,6 +28,9 @@ Thumbs.db
 src/assets/boom-edit/
 *.tmp
 
+# Python (analyze_images.py)
+__pycache__/
+
 # Env
 .env
 .env.local

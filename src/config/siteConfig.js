@@ -1,36 +1,26 @@
 /**
  * ═══════════════════════════════════════════════════════════════
  *  КОНФИГУРАЦИЯ САЙТА — редактируйте этот файл для смены контента
+ *  Здесь только те поля, которые действительно используются на сайте.
  * ═══════════════════════════════════════════════════════════════
  */
 
 export const siteConfig = {
-  name: 'BOOM',
-  tagline: 'Кафе в Боомском ущелье',
-
-  hero: {
-    title: 'Кафе BOOM — Идеальная остановка по пути на Иссык-Куль',
-    subtitle: 'Вкусная еда, горячий кофе и отдых в самом сердце ущелья',
-    // Замените на своё фото: положите файл в public/images/ и укажите путь
-    backgroundImage:
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format&fit=crop',
-    backgroundImageAlt: 'Боомское ущелье',
-  },
-
   contacts: {
     // Замените на свой номер (формат: 996XXXXXXXXX без +)
     phone: '996558170757',
     phoneDisplay: '+996 558 170 757',
     address: 'Улица ЭМ-07, 1',
+    addressEn: 'EM-07 Street, 1',
     addressShort: 'Боомское ущелье, трасса на Иссык-Куль',
-    twoGisUrl: 'https://2gis.kg/search/Улица%20ЭМ-07%2C%201',
+    twoGisUrl:
+      'https://2gis.kg/search/%D0%A3%D0%BB%D0%B8%D1%86%D0%B0%20%D0%AD%D0%9C-07%2C%201',
     workingHours: 'Круглосуточно',
+    workingHoursEn: 'Open 24/7',
   },
 
   cta: {
-    whatsappLabel: 'Заказать на WhatsApp',
     whatsappMessage: 'Здравствуйте! Хочу сделать заказ в кафе BOOM.',
-    twoGisLabel: 'Маршрут в 2ГИС',
   },
 
   features: {
@@ -56,13 +46,7 @@ export const siteConfig = {
   },
 
   menu: {
-    title: 'Меню',
-    subtitle: 'Выберите категорию или найдите блюдо через поиск',
     currency: 'сом',
-  },
-
-  footer: {
-    copyright: `© ${new Date().getFullYear()} Кафе BOOM. Боомское ущелье.`,
   },
 }
 

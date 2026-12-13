@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /* ─── Premium Framer Motion Variants ───
  * Reveal: opacity + translateY + scale(0.95 → 1)
@@ -15,53 +15,6 @@ export const fadeInUp = {
     y: 0,
     scale: 1,
     transition: { duration: 0.6, ease: 'easeOut' },
-  },
-}
-
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.5, ease: 'easeOut' },
-  },
-}
-
-export const fadeInDown = {
-  hidden: { opacity: 0, y: -30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-}
-
-export const fadeInLeft = {
-  hidden: { opacity: 0, x: -30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-}
-
-export const fadeInRight = {
-  hidden: { opacity: 0, x: 30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-}
-
-export const scaleIn = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: 'easeOut' },
   },
 }
 
@@ -86,16 +39,42 @@ export const viewportOnce = { once: true, margin: '-100px' }
 
 /* ─── Lenis Smooth Scroll ─── */
 
+let lenisInstance = null
+let rafId = null
+
+/** Блокировка прокрутки: лайтбокс галереи */
+export function lockScroll() {
+  if (typeof document === 'undefined') return
+  if (lenisInstance) lenisInstance.stop()
+  document.documentElement.style.overflow = 'hidden'
+}
+
+export function unlockScroll() {
+  if (typeof document === 'undefined') return
+  document.documentElement.style.overflow = ''
+  if (lenisInstance) lenisInstance.start()
+}
+
 export function useLenis() {
   const lenisRef = useRef(null)
 
   useEffect(() => {
     let mounted = true
+    let cancelled = false
+
+    // Пользователю с reduced-motion плавный скролл не нужен — оставляем нативный
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined
+    }
 
     const initLenis = async () => {
       try {
         const Lenis = (await import('lenis')).default
-        if (!mounted) return
+        // Компонент мог размонтироваться, пока грузился чанк
+        if (!mounted || cancelled) return
 
         const lenis = new Lenis({
           duration: 1.2,
@@ -106,14 +85,16 @@ export function useLenis() {
           touchMultiplier: 1.5,
         })
 
+        lenisInstance = lenis
         lenisRef.current = lenis
 
-        function raf(time) {
+        const raf = (time) => {
+          if (cancelled) return
           lenis.raf(time)
-          requestAnimationFrame(raf)
+          rafId = requestAnimationFrame(raf)
         }
 
-        requestAnimationFrame(raf)
+        rafId = requestAnimationFrame(raf)
       } catch (err) {
         console.error('Lenis init error:', err)
       }
@@ -123,9 +104,16 @@ export function useLenis() {
 
     return () => {
       mounted = false
+      cancelled = true
+      // Останавливаем цикл: раньше raf крутился вечно на уничтоженном экземпляре
+      if (rafId) cancelAnimationFrame(rafId)
+      rafId = null
       if (lenisRef.current) {
         lenisRef.current.destroy()
         lenisRef.current = null
+      }
+      if (lenisInstance) {
+        lenisInstance = null
       }
     }
   }, [])
@@ -133,11 +121,28 @@ export function useLenis() {
   return lenisRef
 }
 
-export function scrollToSection(id) {
+/**
+ * Плавный переход к секции через Lenis (а не нативный scrollIntoView,
+ * который конфликтует с Lenis). Lenis сам учитывает scroll-margin-top
+ * секции, поэтому offset под фиксированную шапку не нужен.
+ */
+export function scrollToSection(id, offset = 0) {
   const el = document.getElementById(id)
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+  if (!el) return
+
+  if (lenisInstance) {
+    lenisInstance.scrollTo(el, { offset, duration: 1.1 })
+    return
   }
+
+  el.scrollIntoView({
+    behavior:
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    block: 'start',
+  })
 }
 
 /* ─── Counter Animation Hook ─── */
@@ -169,6 +174,7 @@ export function useCountUp(end, duration = 2200, start = 0) {
   useEffect(() => {
     if (!inView) return
 
+    let frame = 0
     let startTime = null
     const startVal = start
 
@@ -183,39 +189,15 @@ export function useCountUp(end, duration = 2200, start = 0) {
       setCount(current)
 
       if (progress < 1) {
-        requestAnimationFrame(animate)
+        frame = requestAnimationFrame(animate)
       } else {
         setCount(end)
       }
     }
 
-    requestAnimationFrame(animate)
+    frame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(frame)
   }, [inView, end, duration, start])
 
   return { count, ref }
-}
-
-/* ─── Parallax Hook ─── */
-
-export function useParallax(speed = 0.5) {
-  const ref = useRef(null)
-  const [offset, setOffset] = useState(0)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-
-    const handleScroll = () => {
-      const rect = el.getBoundingClientRect()
-      const scrolled = window.innerHeight - rect.top
-      setOffset(scrolled * speed)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [speed])
-
-  return { ref, offset }
 }

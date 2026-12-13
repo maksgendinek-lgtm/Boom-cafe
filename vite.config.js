@@ -1,36 +1,17 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 
+// Плагин vite-plugin-image-optimizer убран: он ругался
+// "Cannot find package 'svgo'" на favicon.svg даже с svg disabled,
+// а выгода была ~3% на уже сжатых WebP. Миниатюры галереи
+// генерируются скриптом scripts/make-thumbs.mjs (`npm run thumbs`).
 export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-    ViteImageOptimizer({
-      /* Оптимизация WebP при сборке */
-      webp: {
-        quality: 85,
-      },
-      /* Отключаем PNG/JPG оптимизацию — может ломать существующие изображения */
-      png: {
-        enabled: false,
-      },
-      jpeg: {
-        enabled: false,
-      },
-      jpg: {
-        enabled: false,
-      },
-      /* Отключаем SVG — нет зависимости svgo */
-      svg: {
-        enabled: false,
-      },
-    }),
-  ],
+  plugins: [react(), tailwindcss()],
   base: '/Boom-cafe/',
   server: {
     host: true,
-    allowedHosts: true,
+    // Явный список хостов вместо true (dev-туннели + локальные адреса)
+    allowedHosts: ['.loca.lt', '.trycloudflare.com', 'localhost', '127.0.0.1'],
   },
 })

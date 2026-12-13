@@ -45,7 +45,7 @@ export default function PremiumBackground() {
           height: '400px',
           top: '25%',
           left: '50%',
-          transform: 'translateX(-50%)',
+          x: '-50%',
           background: 'radial-gradient(circle, rgba(109,12,14,0.06) 0%, transparent 70%)',
         }}
         animate={{

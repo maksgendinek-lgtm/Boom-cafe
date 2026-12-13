@@ -6,6 +6,12 @@ import json
 photos_dir = "BOOM EDIT/BOOM EDIT/Photos"
 output_file = "image_info.json"
 
+if not os.path.isdir(photos_dir):
+    raise SystemExit(
+        f"Папка {photos_dir!r} не найдена. Скрипт рассчитан на локальную "
+        "папку с исходными фото вне репозитория."
+    )
+
 results = []
 
 files = sorted([f for f in os.listdir(photos_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))])

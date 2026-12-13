@@ -1,9 +1,12 @@
 import { useRef, useEffect, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
-import { WHATSAPP_URL } from '../config/siteConfig'
-import { staggerContainer, scrollToSection } from '../utils/motion'
+import { scrollToSection } from '../utils/motion'
 import { useLanguage } from '../context/LanguageContext'
+import hero800 from '../assets/hero/hero-800.webp'
+import hero1280 from '../assets/hero/hero-1280.webp'
+import hero1920 from '../assets/hero/hero-1920.webp'
+import logo from '../assets/logo.png'
 
 export default function Hero() {
   const [riverProgress, setRiverProgress] = useState(0)
@@ -66,10 +69,14 @@ export default function Hero() {
         className="absolute inset-0 will-change-transform"
       >
         <img
-          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=85&auto=format&fit=crop"
-          alt="Боомское ущелье"
+          src={hero1280}
+          srcSet={`${hero800} 800w, ${hero1280} 1280w, ${hero1920} 1920w`}
+          sizes="100vw"
+          alt={lang === 'ru' ? 'Боомское ущелье' : 'Boom Gorge'}
           className="w-full h-full object-cover scale-110"
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         {/* Light gradient overlay — mountains stay visible and saturated */}
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,10,10,0.15)] via-[rgba(20,10,10,0.35)] to-[rgba(20,10,10,0.6)]" />
@@ -150,7 +157,7 @@ export default function Hero() {
         >
           <motion.div variants={heroItem} className="mb-6">
             <img
-              src="/Boom-cafe/logo.png"
+              src={logo}
               alt="BOOM"
               className="h-24 sm:h-32 md:h-40 lg:h-48 w-auto mx-auto object-contain"
             />
@@ -183,8 +190,12 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={heroItem} className="flex items-center justify-center">
-            <motion.button
-              onClick={() => scrollToSection('menu')}
+            <motion.a
+              href="#menu"
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToSection('menu')
+              }}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -194,7 +205,7 @@ export default function Hero() {
                 {lang === 'ru' ? 'Смотреть меню' : 'View Menu'}
               </span>
               <ChevronDown size={16} className="relative z-10" />
-            </motion.button>
+            </motion.a>
           </motion.div>
         </motion.div>
       </motion.div>
@@ -202,12 +213,9 @@ export default function Hero() {
       {/* Scroll indicator */}
       <motion.button
         style={{ opacity: heroOpacity }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8, ease: 'easeOut' }}
         onClick={() => scrollToSection('about')}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-stone-400 hover:text-terracotta transition-colors duration-300 cursor-pointer"
-        aria-label="Прокрутить вниз"
+        aria-label={lang === 'ru' ? 'Прокрутить вниз' : 'Scroll down'}
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

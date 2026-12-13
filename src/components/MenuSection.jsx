@@ -2,22 +2,58 @@ import { useState, useMemo } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { Search } from 'lucide-react'
 import { menuData } from '../data/menuData'
+import { siteConfig } from '../config/siteConfig'
 import { staggerContainerFast } from '../utils/motion'
 import { useLanguage } from '../context/LanguageContext'
 
-function formatPrice(price) {
-  return `${price} сом`
+/**
+ * Делит двуязычную строку по ' / ', но игнорирует разделители внутри скобок:
+ * «Лимонады / Lemonades (0.4Л / 1Л)» — второй слэш не является разделителем.
+ */
+function splitBilingual(text) {
+  const parts = []
+  let depth = 0
+  let buffer = ''
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i]
+    if (char === '(') depth++
+    if (char === ')') depth = Math.max(0, depth - 1)
+
+    if (depth === 0 && text.slice(i, i + 3) === ' / ') {
+      parts.push(buffer.trim())
+      buffer = ''
+      i += 2
+      continue
+    }
+    buffer += char
+  }
+
+  parts.push(buffer.trim())
+  return parts
+}
+
+/** Единицы измерения в английской версии: «0.4Л» -> «0.4 L», «250мл» -> «250 ml» */
+function localizeUnits(text) {
+  return text
+    .replace(/(\d+(?:[.,]\d+)?)\s*мл/gi, '$1 ml')
+    .replace(/(\d+(?:[.,]\d+)?)\s*л(?![а-яё])/gi, '$1 L')
 }
 
 function getLocalizedText(text, lang) {
   if (!text) return ''
-  if (lang === 'en') {
-    const parts = text.split(' / ')
-    return parts[1] || parts[0]
-  }
-  const parts = text.split(' / ')
+  const parts = splitBilingual(text)
+  if (lang === 'en') return localizeUnits(parts[1] || parts[0])
   return parts[0]
 }
+
+function formatPrice(price, lang) {
+  const currency = lang === 'en' ? 'KGS' : siteConfig.menu.currency
+  return `${price} ${currency}`
+}
+
+const normalize = (value) =>
+  value.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim()
 
 /* Premium reveal variant — opacity + translateY + scale(0.95→1), easeOut */
 const revealItem = {
@@ -41,17 +77,22 @@ export default function MenuSection() {
   const isSearching = search.trim().length > 0
 
   const filteredItems = useMemo(() => {
-    const query = search.trim().toLowerCase()
+    const query = normalize(search)
     if (!query) return null
+
+    // Ищем по обеим языковым версиям названия, описанию и категории,
+    // независимо от выбранного языка интерфейса
     return menuData.flatMap((cat) =>
       cat.items
         .filter((item) => {
-          const localizedName = getLocalizedText(item.name, lang)
-          return localizedName.toLowerCase().includes(query)
+          const haystack = normalize(
+            [item.name, item.desc, cat.category].filter(Boolean).join(' ')
+          )
+          return haystack.includes(query)
         })
         .map((item) => ({ ...item, category: cat.category }))
     )
-  }, [search, lang])
+  }, [search])
 
   const activeItems = useMemo(() => {
     if (isSearching) return filteredItems
@@ -106,13 +147,18 @@ export default function MenuSection() {
           variants={staggerContainerFast}
           className="relative max-w-xl mx-auto mb-20"
         >
-          <motion.div variants={revealItem}>
+          <motion.div variants={revealItem} className="group">
+            <label htmlFor="menu-search" className="sr-only">
+              {lang === 'ru' ? 'Поиск по меню' : 'Search the menu'}
+            </label>
             <Search
               className="absolute left-6 top-1/2 -translate-y-1/2 text-stone-400 group-focus-within:text-terracotta transition-colors"
               size={20}
             />
             <input
-              type="text"
+              id="menu-search"
+              type="search"
+              aria-label={lang === 'ru' ? 'Поиск по меню' : 'Search the menu'}
               placeholder={lang === 'ru' ? 'Поиск по меню...' : 'Search menu...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -165,7 +211,7 @@ export default function MenuSection() {
         {/* Premium menu grid — card hover: scale + shadow, 0.3s */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={`regular-${isSearching ? search : activeCategory}`}
+            key={`regular-${isSearching ? 'search' : activeCategory}`}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
@@ -199,8 +245,13 @@ export default function MenuSection() {
                             {getLocalizedText(item.desc, lang)}
                           </p>
                         )}
+                        {isSearching && item.category && (
+                          <p className="text-[11px] uppercase tracking-widest text-terracotta/80 mb-1">
+                            {getLocalizedText(item.category, lang)}
+                          </p>
+                        )}
                         <p className="text-terracotta font-semibold text-sm">
-                          {formatPrice(item.price)}
+                          {formatPrice(item.price, lang)}
                         </p>
                       </div>
                     </div>

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { WHATSAPP_URL } from '../config/siteConfig'
+import { useLanguage } from '../context/LanguageContext'
 
 function WhatsAppIcon({ size = 24 }) {
   return (
@@ -10,6 +11,8 @@ function WhatsAppIcon({ size = 24 }) {
 }
 
 export default function FloatingWhatsAppButton() {
+  const { lang } = useLanguage()
+
   return (
     <motion.a
       href={WHATSAPP_URL}
@@ -28,7 +31,7 @@ export default function FloatingWhatsAppButton() {
         ease: 'easeOut',
       }}
       className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-terracotta hover:bg-terracotta-dark text-white rounded-full flex items-center justify-center shadow-lg shadow-terracotta/30 transition-colors duration-300"
-      aria-label="Написать в WhatsApp"
+      aria-label={lang === 'ru' ? 'Написать в WhatsApp' : 'Message us on WhatsApp'}
     >
       <WhatsAppIcon size={24} />
     </motion.a>

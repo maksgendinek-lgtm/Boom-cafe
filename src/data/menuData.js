@@ -4,7 +4,7 @@ export const menuData = [
     items: [
       { name: 'Английский завтрак / English Breakfast', price: 450, desc: 'охотничьи колбаски, глазунья, шампиньоны, свежие овощи, хрустящие тосты / Hunter sausages, fried eggs, mushrooms, fresh vegetables, crispy toast' },
       { name: 'Сырники / Syrniki', price: 350, desc: 'со сгущёнкой или джемом / served with condensed milk or jam' },
-      { name: 'Яичница-глазунья / Скрэмбл / Fried Eggs / Scrambled Eggs', price: 150, desc: 'из 3 яиц / choose classic fried eggs or fluffy scrambled eggs (3 eggs)' },
+      { name: 'Яичница-глазунья / Fried Eggs or Scrambled Eggs', price: 150, desc: 'из 3 яиц / choose classic fried eggs or fluffy scrambled eggs (3 eggs)' },
       { name: 'Каша / Porridge', price: 250, desc: 'овсяная/рисовая/манная / oatmeal, rice, semolina' },
       { name: 'Блины / Pancakes', price: 200, desc: 'со сгущёнкой, джемом или сметаной / served with condensed milk, jam or sour cream' },
       { name: 'Омлет с сыром / Omelette with Cheese', price: 220 },
@@ -161,7 +161,7 @@ export const menuData = [
   {
     category: 'Напитки / Soft Drinks',
     items: [
-      { name: 'Coca-Cola / Fanta / Sprite 1л', price: 150 },
+      { name: 'Coca-Cola, Fanta, Sprite 1л / Coca-Cola, Fanta, Sprite 1L', price: 150 },
       { name: 'Компот / Compote 1л', price: 120 },
       { name: 'Вода без газа / Still Water', price: 80 },
       { name: 'Вода с газом / Sparkling Water', price: 80 },

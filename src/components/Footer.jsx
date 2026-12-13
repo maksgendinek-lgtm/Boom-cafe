@@ -8,21 +8,27 @@ export default function Footer() {
   const year = new Date().getFullYear()
   const { lang } = useLanguage()
 
+  const goLink = (e, id) => {
+    e.preventDefault()
+    scrollToSection(id)
+  }
+
   return (
     <footer className="relative border-t border-deep-600/40 bg-deep-900">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Brand */}
           <div className="text-center md:text-left">
-            <motion.button
-              onClick={() => scrollToSection('hero')}
+            <motion.a
+              href="#hero"
+              onClick={(e) => goLink(e, 'hero')}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="font-display text-2xl font-bold text-cream hover:text-terracotta transition-colors duration-300 cursor-pointer mb-2"
             >
               BOOM
-            </motion.button>
+            </motion.a>
             <p className="text-stone-500 text-sm">
               {lang === 'ru' ? 'Кафе в Боомском ущелье' : 'Cafe in Boom Gorge'}
             </p>
@@ -33,18 +39,20 @@ export default function Footer() {
             {[
               { label: 'О нас', labelEn: 'About', id: 'about' },
               { label: 'Меню', labelEn: 'Menu', id: 'menu' },
+              { label: 'Галерея', labelEn: 'Gallery', id: 'gallery' },
               { label: 'Контакты', labelEn: 'Contacts', id: 'contacts' },
             ].map((link) => (
-              <motion.button
+              <motion.a
                 key={link.id}
-                onClick={() => scrollToSection(link.id)}
+                href={`#${link.id}`}
+                onClick={(e) => goLink(e, link.id)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
                 className="text-sm text-stone-400 hover:text-cream transition-colors duration-300 cursor-pointer"
               >
                 {lang === 'ru' ? link.label : link.labelEn}
-              </motion.button>
+              </motion.a>
             ))}
           </nav>
 
@@ -79,16 +87,16 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-deep-500 text-xs">
+          <p className="text-stone-400 text-xs">
             © {year} BOOM. {lang === 'ru' ? 'Все права защищены.' : 'All rights reserved.'}
           </p>
           <a
             href="#/privacy"
-            className="text-deep-500 text-xs hover:text-terracotta transition-colors duration-300 underline-offset-4 hover:underline"
+            className="text-stone-400 text-xs hover:text-terracotta transition-colors duration-300 underline-offset-4 hover:underline"
           >
             {lang === 'ru' ? 'Политика конфиденциальности' : 'Privacy Policy'}
           </a>
-          <p className="text-deep-500 text-xs">
+          <p className="text-stone-400 text-xs">
             {lang === 'ru' ? 'Боомское ущелье, Кыргызстан' : 'Boom Gorge, Kyrgyzstan'}
           </p>
         </div>

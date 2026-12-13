@@ -7,7 +7,7 @@ const texts = {
   ru: {
     back: 'Вернуться на сайт',
     title: 'Политика конфиденциальности',
-    updated: 'Сентябрь 2026 г.',
+    updated: 'Декабрь 2026 г.',
     intro:
       'Сайт кафе BOOM — информационный ресурс: мы рассказываем о кафе, меню и контактах. Мы не просим посетителей вводить никакие данные и не собираем личную информацию.',
     sections: [
@@ -29,6 +29,7 @@ const texts = {
         body: [
           'На сайте есть кнопки и ссылки, ведущие во внешние сервисы: WhatsApp (связь с нами) и 2ГИС (маршрут к кафе).',
           'При переходе в сторонний сервис обработкой ваших данных (например, номера телефона) занимается сам сервис в соответствии со своей политикой конфиденциальности:',
+          'Шрифты сайта загружаются с серверов Google Fonts — при этом ваш IP-адрес передаётся Google.',
         ],
         links: [
           { label: 'Политика конфиденциальности WhatsApp', url: 'https://www.whatsapp.com/legal/privacy-policy' },
@@ -54,7 +55,7 @@ const texts = {
   en: {
     back: 'Back to website',
     title: 'Privacy Policy',
-    updated: 'September 2026',
+    updated: 'December 2026',
     intro:
       'The BOOM cafe website is an informational resource: we tell you about the cafe, our menu and contacts. We do not ask visitors to enter any data and we do not collect personal information.',
     sections: [
@@ -76,6 +77,7 @@ const texts = {
         body: [
           'The website has buttons and links leading to external services: WhatsApp (to contact us) and 2GIS (route to the cafe).',
           'When you switch to a third-party service, your data (e.g. your phone number) is processed by that service under its own privacy policy:',
+          'The site fonts are loaded from Google Fonts servers — your IP address is shared with Google.',
         ],
         links: [
           { label: 'WhatsApp Privacy Policy', url: 'https://www.whatsapp.com/legal/privacy-policy' },
@@ -120,7 +122,7 @@ export default function PrivacyPage() {
         </a>
 
         <h1 className="font-display text-4xl md:text-5xl font-bold text-cream mt-8">{t.title}</h1>
-        <p className="text-deep-500 text-sm mt-3">{t.updated}</p>
+        <p className="text-stone-400 text-sm mt-3">{t.updated}</p>
 
         <p className="mt-8 leading-relaxed text-stone-300/90">{t.intro}</p>
 
@@ -171,10 +173,10 @@ export default function PrivacyPage() {
               {t.waBtn}
             </a>
           </div>
-          <p className="mt-4 text-deep-500 text-sm">{siteConfig.contacts.addressShort}</p>
+          <p className="mt-4 text-stone-400 text-sm">{siteConfig.contacts.addressShort}</p>
         </div>
 
-        <p className="mt-12 text-deep-500 text-xs">
+        <p className="mt-12 text-stone-400 text-xs">
           © {new Date().getFullYear()} BOOM · {lang === 'ru' ? 'Боомское ущелье, Кыргызстан' : 'Boom Gorge, Kyrgyzstan'}
         </p>
       </div>

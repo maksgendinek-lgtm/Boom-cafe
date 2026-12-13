@@ -9,6 +9,7 @@ const navLinks = [
   { label: 'Главная', labelEn: 'Home', id: 'hero' },
   { label: 'О нас', labelEn: 'About', id: 'about' },
   { label: 'Меню', labelEn: 'Menu', id: 'menu' },
+  { label: 'Галерея', labelEn: 'Gallery', id: 'gallery' },
   { label: 'Контакты', labelEn: 'Contacts', id: 'contacts' },
 ]
 
@@ -19,14 +20,31 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const handleNavClick = (id) => {
-    scrollToSection(id)
     setIsMobileOpen(false)
+    scrollToSection(id)
   }
+
+  // Ссылки <a href="#id"> вместо кнопок: глубокие ссылки, средняя кнопка мыши.
+  // Нативный прыжок по якорю отменяем — скроллит Lenis через scrollToSection.
+  const goLink = (e, id) => {
+    e.preventDefault()
+    handleNavClick(id)
+  }
+
+  useEffect(() => {
+    if (!isMobileOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIsMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isMobileOpen])
 
   return (
     <header
@@ -41,9 +59,10 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
-              <motion.button
+              <motion.a
                 key={link.id}
-                onClick={() => handleNavClick(link.id)}
+                href={`#${link.id}`}
+                onClick={(e) => goLink(e, link.id)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -51,7 +70,7 @@ export default function Header() {
               >
                 {lang === 'ru' ? link.label : link.labelEn}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-terracotta transition-all duration-300 group-hover:w-full" />
-              </motion.button>
+              </motion.a>
             ))}
           </nav>
 
@@ -63,7 +82,7 @@ export default function Header() {
               whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="flex items-center gap-1.5 px-3 py-1.5 text-stone-400 hover:text-cream transition-colors duration-300"
-              aria-label="Switch language"
+              aria-label={lang === 'ru' ? 'Сменить язык' : 'Switch language'}
             >
               <Globe size={16} />
               <span className="text-sm font-medium">{lang.toUpperCase()}</span>
@@ -75,11 +94,21 @@ export default function Header() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="premium-btn premium-btn-terracotta text-sm text-white border-0 outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+              className="premium-btn premium-btn-terracotta text-sm text-white border-0"
             >
               {lang === 'ru' ? 'Связаться' : 'Contact'}
             </motion.a>
           </div>
+
+          {/* Mobile wordmark */}
+          <motion.a
+            href="#hero"
+            onClick={(e) => goLink(e, 'hero')}
+            className="md:hidden font-display text-2xl font-bold text-cream"
+            aria-label="BOOM CAFE"
+          >
+            BOOM
+          </motion.a>
 
           {/* Mobile menu button */}
           <motion.button
@@ -88,7 +117,16 @@ export default function Header() {
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="md:hidden p-2 text-cream hover:text-terracotta transition-colors duration-300 cursor-pointer"
-            aria-label="Меню"
+            aria-expanded={isMobileOpen}
+            aria-label={
+              lang === 'ru'
+                ? isMobileOpen
+                  ? 'Закрыть меню'
+                  : 'Открыть меню'
+                : isMobileOpen
+                  ? 'Close menu'
+                  : 'Open menu'
+            }
           >
             {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
           </motion.button>
@@ -107,16 +145,17 @@ export default function Header() {
           >
             <nav className="flex flex-col px-6 py-6 gap-2">
               {navLinks.map((link) => (
-                <motion.button
+                <motion.a
                   key={link.id}
-                  onClick={() => handleNavClick(link.id)}
+                  href={`#${link.id}`}
+                  onClick={(e) => goLink(e, link.id)}
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
                   className="text-left py-3 px-4 text-stone-400 hover:text-cream hover:bg-white/5 rounded-xl transition-all duration-300 cursor-pointer font-medium"
                 >
                   {lang === 'ru' ? link.label : link.labelEn}
-                </motion.button>
+                </motion.a>
               ))}
               <div className="flex items-center gap-3 mt-3">
                 <motion.button
@@ -125,6 +164,7 @@ export default function Header() {
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
                   className="flex items-center gap-2 px-4 py-2 text-stone-400 hover:text-cream transition-colors"
+                  aria-label={lang === 'ru' ? 'Сменить язык' : 'Switch language'}
                 >
                   <Globe size={18} />
                   <span className="text-sm font-medium">{lang.toUpperCase()}</span>

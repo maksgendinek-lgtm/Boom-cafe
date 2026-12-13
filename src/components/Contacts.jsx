@@ -157,7 +157,7 @@ export default function Contacts() {
                     {lang === 'ru' ? 'Адрес' : 'Address'}
                   </h3>
                   <p className="text-stone-300 text-base mb-1">
-                    {contacts.address}
+                    {lang === 'ru' ? contacts.address : contacts.addressEn}
                   </p>
                   <p className="text-stone-500 text-sm mb-4">
                     {lang === 'ru'
@@ -214,7 +214,7 @@ export default function Contacts() {
                     {lang === 'ru' ? 'Часы работы' : 'Working hours'}
                   </h3>
                   <p className="text-stone-300 text-base font-medium">
-                    {contacts.workingHours}
+                    {lang === 'ru' ? contacts.workingHours : contacts.workingHoursEn}
                   </p>
                   <p className="text-stone-500 text-sm mt-2">
                     {lang === 'ru'
