@@ -150,13 +150,11 @@ body {
 .premium-btn-terracotta {
   background: linear-gradient(to bottom, #A83A46 0%, #8C2B36 50%, #5E1B24 100%);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  border: 1px solid transparent;
+  box-shadow: none;
 }
 
 .premium-btn-terracotta:hover {
-  border-color: rgba(196, 172, 126, 0.7);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
   transform: scale(1.03);
 }
 

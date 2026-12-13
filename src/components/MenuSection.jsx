@@ -182,7 +182,7 @@ export default function MenuSection() {
                 onClick={() => setActiveCategory(cat.category)}
                 className={`flex-shrink-0 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
                   activeCategory === cat.category
-                    ? 'bg-terracotta text-white shadow-lg shadow-black/30 ring-1 ring-white/15'
+                    ? 'bg-terracotta text-white shadow-none'
                     : 'bg-deep-700/40 text-stone-300 hover:text-cream hover:bg-deep-600/40 border border-deep-500/15 backdrop-blur-sm'
                 }`}
               >
