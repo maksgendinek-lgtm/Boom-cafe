@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maksgendinek-lgtm.github.io/Boom-cafe/sitemap.xml
+Sitemap: https://boomcafeik.com/sitemap.xml

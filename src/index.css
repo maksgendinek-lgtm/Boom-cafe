@@ -222,6 +222,17 @@ section[id] {
   }
 }
 
+/* ─── Rotating stamp (hero) ─── */
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
 /* ─── Winter snowfall (hero) ─── */
 @keyframes snowfall {
   0% {

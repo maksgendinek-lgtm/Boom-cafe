@@ -210,6 +210,29 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
+      {/* Rotating route stamp */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-32 right-10 z-20 hidden h-28 w-28 items-center justify-center lg:flex"
+      >
+        <div className="absolute inset-0 rounded-full bg-[#7A2426]/90 shadow-xl shadow-black/30" />
+        <svg
+          viewBox="0 0 120 120"
+          className="animate-spin-slow absolute inset-0 h-full w-full text-[#F3EEE5]"
+        >
+          <defs>
+            <path
+              id="stamp-circle"
+              d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
+            />
+          </defs>
+          <text className="fill-current font-mono text-[10px] uppercase" letterSpacing="2.5">
+            <textPath href="#stamp-circle">Boom Cafe · Boom Gorge · 24/7 ·</textPath>
+          </text>
+        </svg>
+        <span className="relative font-display text-lg font-bold text-[#F3EEE5]">98 км</span>
+      </div>
+
       {/* Scroll indicator */}
       <motion.button
         style={{ opacity: heroOpacity }}

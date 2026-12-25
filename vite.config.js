@@ -8,7 +8,8 @@ import tailwindcss from '@tailwindcss/vite'
 // генерируются скриптом scripts/make-thumbs.mjs (`npm run thumbs`).
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/Boom-cafe/',
+  // Собственный домен boomcafeik.com отдаётся с корня (GitHub Pages custom domain)
+  base: '/',
   server: {
     host: true,
     // Явный список хостов вместо true (dev-туннели + локальные адреса)

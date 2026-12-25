@@ -123,10 +123,19 @@ export default function DishGallery() {
           viewport={viewportOnce}
           variants={fadeInUp}
         >
+          <div className="mb-4 flex items-center justify-center gap-3 text-sm font-medium uppercase tracking-widest text-[#C4AC7E]">
+            <span>04</span>
+            <span aria-hidden="true" className="h-px w-10 bg-[#C4AC7E]/60" />
+            {lang === 'ru' ? 'Галерея' : 'Gallery'}
+          </div>
           <h2 className="text-4xl md:text-5xl font-bold text-center text-[#FAF8F5] mb-4">
             {lang === 'ru' ? 'Наши блюда' : 'Our dishes'}
           </h2>
-          <div className="w-24 h-1 bg-[#C4AC7E] mx-auto mb-12 rounded-full" />
+          <div className="mx-auto mb-12 flex items-center justify-center gap-2">
+            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-transparent to-[#C4AC7E]" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C4AC7E]" />
+            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-l from-[#C4AC7E] to-transparent" />
+          </div>
         </motion.div>
 
         <motion.div
@@ -147,7 +156,7 @@ export default function DishGallery() {
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="group block w-full overflow-hidden rounded-xl aspect-square focus:outline-none focus:ring-2 focus:ring-[#C4AC7E]"
+                  className="group relative block w-full overflow-hidden rounded-xl aspect-square focus:outline-none focus:ring-2 focus:ring-[#C4AC7E]"
                 >
                   <img
                     src={item.w900 || item.full}
@@ -164,6 +173,12 @@ export default function DishGallery() {
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3 top-3 rounded bg-black/45 px-2 py-0.5 font-mono text-xs tracking-[0.14em] text-[#F3EEE5]"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                 </motion.button>
               </Tilt>
             </motion.div>

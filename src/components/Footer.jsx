@@ -15,7 +15,13 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-deep-600/40 bg-deep-900">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-10 pt-14">
+        <div
+          aria-hidden="true"
+          className="mb-10 select-none font-display text-[clamp(2.75rem,13vw,10rem)] font-bold leading-[0.85] text-cream"
+        >
+          BOOM <span className="text-terracotta">CAFE</span>
+        </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Brand */}
           <div className="text-center md:text-left">

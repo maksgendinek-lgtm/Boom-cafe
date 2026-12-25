@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion'
 import { LanguageProvider, useLanguage } from './context/LanguageContext'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import RouteStrip from './components/RouteStrip'
 import About from './components/About'
 import Features from './components/Features'
 import MenuSection from './components/MenuSection'
@@ -54,6 +55,7 @@ function AppContent() {
       <main id="main">
         <Hero />
         <SectionWave fill="#141E1A" />
+        <RouteStrip />
         <About />
         <Features />
         <MenuSection />

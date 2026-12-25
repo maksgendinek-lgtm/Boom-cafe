@@ -26,8 +26,10 @@ export default function Features() {
         >
           <motion.span
             variants={fadeInUp}
-            className="text-terracotta text-sm font-medium tracking-widest uppercase mb-4 block"
+            className="mb-4 flex items-center justify-center gap-3 text-sm font-medium uppercase tracking-widest text-terracotta"
           >
+            <span>02</span>
+            <span aria-hidden="true" className="h-px w-10 bg-terracotta/60" />
             {lang === 'ru' ? 'Преимущества' : 'Advantages'}
           </motion.span>
           <motion.h2
@@ -36,10 +38,11 @@ export default function Features() {
           >
             {lang === 'ru' ? features.title.ru : features.title.en}
           </motion.h2>
-          <motion.div
-            variants={fadeInUp}
-            className="w-24 h-1 bg-gradient-to-r from-terracotta via-terracotta to-teal mx-auto rounded-full mb-8"
-          />
+          <motion.div variants={fadeInUp} className="mb-8 flex items-center justify-center gap-2">
+            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-transparent to-terracotta" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold-light" />
+            <span aria-hidden="true" className="h-px w-10 bg-gradient-to-l from-terracotta to-transparent" />
+          </motion.div>
           <motion.p
             variants={fadeInUp}
             className="text-stone-400 text-xl max-w-2xl mx-auto leading-relaxed"
