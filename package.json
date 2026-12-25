@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "thumbs": "node scripts/make-thumbs.mjs"
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "favicon": "node scripts/make-favicon.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
